@@ -21,7 +21,7 @@
     "screens-report": "node src/cli.ts screens-report"
   },
   "dependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.1",
     "kafkajs": "2.2.4"
   },
