@@ -15,11 +15,11 @@ Run them before you call a change done.
 
 ## Where a change goes
 
-| To change | Edit |
-| --- | --- |
-| A feature's acceptance tests | a folder per feature under `tests/` (`greetings/` is the example) |
-| Fixtures (API, Kafka, screens) | `src/fixtures.ts`, `src/kafka.ts`, `src/screens.ts` |
-| Which tests cover which requirements | `catalog.json` (`npm run catalog` regenerates it) |
+| To change                            | Edit                                                              |
+| ------------------------------------ | ----------------------------------------------------------------- |
+| A feature's acceptance tests         | a folder per feature under `tests/` (`greetings/` is the example) |
+| Fixtures (API, Kafka, screens)       | `src/fixtures.ts`, `src/kafka.ts`, `src/screens.ts`               |
+| Which tests cover which requirements | `catalog.json` (`npm run catalog` regenerates it)                 |
 
 ## Conventions
 
