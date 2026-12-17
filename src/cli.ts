@@ -13,10 +13,14 @@ import { review } from "./review.ts";
 const [cmd, flag] = process.argv.slice(2);
 
 function list(): Catalog {
-  const out = execFileSync("npx", ["playwright", "test", "--list", "--reporter=json"], {
-    encoding: "utf8",
-    maxBuffer: 64 << 20,
-  });
+  const out = execFileSync(
+    "npx",
+    ["playwright", "test", "--list", "--reporter=json", "--pass-with-no-tests"],
+    {
+      encoding: "utf8",
+      maxBuffer: 64 << 20,
+    },
+  );
   return fromList(JSON.parse(out) as Parameters<typeof fromList>[0]);
 }
 
