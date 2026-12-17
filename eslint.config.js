@@ -3,7 +3,7 @@ import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["coverage", "reports", "playwright-report", "test-results"] },
+  { ignores: [".valxel", "coverage", "reports", "playwright-report", "test-results"] },
   {
     extends: [js.configs.recommended, ...tseslint.configs.strictTypeChecked],
     files: ["**/*.ts"],

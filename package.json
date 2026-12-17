@@ -14,7 +14,7 @@
     "test": "vitest run --coverage",
     "catalog": "node src/cli.ts catalog --write",
     "catalog:check": "node src/cli.ts catalog --check",
-    "acceptance": "playwright test",
+    "acceptance": "playwright test --pass-with-no-tests",
     "report": "node src/cli.ts report",
     "review": "node src/cli.ts review",
     "screens": "node src/screens-run.ts",

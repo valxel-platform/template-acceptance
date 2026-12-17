@@ -1,0 +1,11 @@
+# The template's example feature (greetings). The template keeps it so its own checks have something
+# to exercise; a repo the Valxel SDLC makes from the template starts without it: each file under
+# `remove` is deleted, and each under `replace` is written from its starting version in
+# .valxel/start/. `valxel repos check` reports an entry that doesn't exist.
+remove:
+  - tests/greetings/greet.spec.ts
+  - tests/greetings/greet.ui.spec.ts
+  - tests/greetings/save.spec.ts
+replace:
+  catalog.json: .valxel/start/catalog.json
+  perf/journeys.js: .valxel/start/perf/journeys.js
