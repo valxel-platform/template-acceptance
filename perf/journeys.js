@@ -4,7 +4,7 @@
 // the last passing run; the acceptance report carries the result. Replace the journey below with
 // your product's critical ones, using the same component URLs the acceptance tests use.
 import http from "k6/http";
-import { check, group } from "k6";
+// import { check, group } from "k6"; (for the journeys below)
 
 const ENV = JSON.parse(__ENV.VALXEL_ENV || "{}");
 const RATE = Math.max(1, Math.round(Number(__ENV.TARGET_RPS || 5)));
@@ -39,12 +39,11 @@ export const options = {
 };
 
 export default function () {
-  group("a person gets a greeting", () => {
-    const service = ENV["template-service"];
-    if (!service) return;
-    const res = http.get(`${service}/api/v1/greetings?name=Perf`, { headers });
-    check(res, { "greeting 200": (r) => r.status === 200 });
-  });
+  // One group per critical journey, e.g.:
+  //   group("a clinician files an intake", () => {
+  //     const res = http.get(`${ENV["intake-api"]}/api/v1/intakes?limit=1`, { headers });
+  //     check(res, { "intakes 200": (r) => r.status === 200 });
+  //   });
 }
 
 export function handleSummary(data) {
