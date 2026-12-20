@@ -116,3 +116,16 @@ Serious and critical violations, and screens that don't load, fail it and block 
 
 Locally: `SCREENS='[{"id":"S1","route":"/checkin"}]' VALXEL_ENV='{"web":"http://localhost:3000"}' npm run screens`
 then `npm run screens-report`.
+
+### Visual baselines
+
+For each app and route, review the desktop and phone staging PNGs at G6. Copy each approved
+original from the valxel-screens branch to visual-baselines/ under the filename printed in
+the scan log. Merge by reviewed PR to the default branch after approval. Never promote the
+diff image. The last merged image for that app, route and viewport is the reference. New
+routes report a missing baseline until reviewed. Scans never update their own references.
+
+VISUAL_THRESHOLD is a fraction from 0 to 1 (default 0.01). Above it the scan saves a highlighted
+PNG and reports the percentage of changed pixels. In the approved UX document list expected
+changes under a heading "## Visual changes" with one line per screen, for example "- S1: new layout".
+Expected differences are shown for information. Accessibility checks still apply.

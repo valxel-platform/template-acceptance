@@ -5,7 +5,8 @@
  */
 import { AxeBuilder } from "@axe-core/playwright";
 import { chromium } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { baseline, compare } from "./visual.ts";
+import { existsSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { components, token } from "./env.ts";
 import { baseFor, join, parseScreens, type Visit } from "./screens.ts";
 
@@ -36,7 +37,27 @@ async function main(): Promise<number> {
         });
         if (!res || res.status() >= 400) throw new Error(`HTTP ${res?.status() ?? "no response"}`);
         const file = `${feature}/${stage}/${s.id}-${width}.png`;
-        await page.screenshot({ path: `reports/screens/${file}`, fullPage: true });
+        const shot = await page.screenshot({
+          path: `reports/screens/${file}`,
+          fullPage: true,
+          animations: "disabled",
+          caret: "hide",
+        });
+        if (stage === "staging") {
+          const key = baseline(s, width);
+          const path = `.approved/visual-baselines/${key}`;
+          const entries = (visit.visual ??= []);
+          console.log(`${s.id} ${width} baseline: ${key}`);
+          if (!existsSync(path)) entries.push(`${width} missing`);
+          else {
+            const diff = compare(readFileSync(path), shot, Number(process.env.VISUAL_THRESHOLD || "0.01"));
+            if (diff) {
+              const name = file.replace(/\.png$/, "-diff.png");
+              writeFileSync(`reports/screens/${name}`, diff.png);
+              entries.push(`${width} ${diff.percent} ${name}`);
+            }
+          }
+        }
         visit.shots[width as "desktop" | "phone"] = file;
         const axe = await new AxeBuilder({ page })
           .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
