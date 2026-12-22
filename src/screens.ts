@@ -24,6 +24,7 @@ export interface Visit {
   ok: boolean; // the page loaded (status below 400, no navigation error)
   error?: string;
   shots: { desktop?: string; phone?: string }; // paths on the screenshots branch
+  visual?: string[];
   violations: Violation[];
 }
 
@@ -66,6 +67,7 @@ export function summarize(visits: Visit[]): {
     lines.push(
       `- ${v.id} ${v.route || "-"}: ${bad ? "failed" : "passed"}${shots ? `; ${shots}` : ""}${v.error ? ` (${v.error})` : ""}`,
     );
+    for (const entry of v.visual ?? []) lines.push(`- ${v.id} visual ${entry}`);
     const seen = new Set<string>();
     for (const x of v.violations) {
       if (seen.has(x.rule)) continue;
