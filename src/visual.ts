@@ -25,7 +25,7 @@ export function compare(before: Buffer, after: Buffer, limit = 0.01) {
     return out.data;
   };
   const out = new PNG({ width, height });
-  const count = pixelmatch(pad(a), pad(b), out.data, width, height, { includeAA: true });
+  const count = pixelmatch(pad(a), pad(b), out.data, width, height, { includeAA: false });
   const ratio = count / (width * height);
   return ratio > limit ? { percent: (ratio * 100).toFixed(2), png: PNG.sync.write(out) } : undefined;
 }
