@@ -140,9 +140,11 @@ This checks reachability and response status only. Private routes require a sepa
 Set the `production-smoke` environment variable `PRODUCTION_SMOKE_TARGETS` to a JSON map
 such as `{"catalog":"https://catalog.example.org/products/synthetic"}`.
 Set repository variable `PRODUCTION_SMOKE_ENABLED` to `true` after approval.
-The default branch runs every 15 minutes or on manual dispatch. Subscribe the on-call
-owner to workflow failures and monitor missed runs separately. A disabled schedule supplies
-no availability evidence. Once enabled, an empty or invalid plan fails the run.
+Run **Production read-only smoke** manually from the default branch using
+`workflow_dispatch`. An empty or invalid plan fails an enabled check.
+This workflow has no schedule. Manual results are diagnostic only and do not count
+as availability evidence. Scheduled checks and missed-run alerts belong in the
+production environment.
 
 The isolated workflow uses no acceptance credentials, follows no redirects, cancels response
 bodies and reports only failed component names. Each request has a 10-second timeout.
