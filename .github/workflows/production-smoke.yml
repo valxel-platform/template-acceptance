@@ -1,7 +1,5 @@
 name: Production read-only smoke
 on:
-  schedule:
-    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -9,7 +7,7 @@ permissions:
 
 jobs:
   smoke:
-    if: github.ref_name == github.event.repository.default_branch && vars.PRODUCTION_SMOKE_ENABLED == 'true'
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.PRODUCTION_SMOKE_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
     environment: production-smoke
