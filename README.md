@@ -129,3 +129,23 @@ VISUAL_THRESHOLD is a fraction from 0 to 1 (default 0.01). Above it the scan sav
 PNG and reports the percentage of changed pixels. In the approved UX document list expected
 changes under a heading "## Visual changes" with one line per screen, for example "- S1: new layout".
 Expected differences are shown for information. Accessibility checks still apply.
+
+## Low-volume production checks (O10)
+
+For each low-volume component, approve a public HTTPS GET route that exercises a real read
+with synthetic data and returns 200 or 204 on success. Avoid routes with side effects,
+login redirects, secrets, personal data or a catch-all that always returns 200.
+This checks reachability and response status only. Private routes require a separate internal probe.
+
+Set the `production-smoke` environment variable `PRODUCTION_SMOKE_TARGETS` to a JSON map
+such as `{"catalog":"https://catalog.example.org/products/synthetic"}`.
+Set repository variable `PRODUCTION_SMOKE_ENABLED` to `true` after approval.
+Run **Production read-only smoke** manually from the default branch using
+`workflow_dispatch`. An empty or invalid plan fails an enabled check.
+This workflow has no schedule. Manual results are diagnostic only and do not count
+as availability evidence. Scheduled checks and missed-run alerts belong in the
+production environment.
+
+The isolated workflow uses no acceptance credentials, follows no redirects, cancels response
+bodies and reports only failed component names. Each request has a 10-second timeout.
+Plans support up to 32 components. Keep the regression suite in dev and staging.
